@@ -8,6 +8,11 @@ const data = [
                 desc: "スマホ一台で遊べる"
             },
             {
+                title: "ボブジテン",
+                url: "https://rirtir.com/my_bob/",
+                desc: "スマホ一台で遊べる"
+            },
+            {
                 title: "ito-online",
                 url: "https://ito-online.onrender.com/",
                 desc: "それぞれのスマホで遊べる"
