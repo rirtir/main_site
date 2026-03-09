@@ -1,48 +1,11 @@
 const data = [
     {
-        category: "Research",
+        category: "Game",
         links: [
             {
-                title: "Google Scholar",
-                url: "https://scholar.google.com",
-                desc: "Papers"
-            },
-            {
-                title: "GitHub",
-                url: "https://github.com",
-                desc: "Code repositories"
-            }
-        ]
-    },
-
-    {
-        category: "Creation",
-        links: [
-            {
-                title: "YouTube",
-                url: "https://youtube.com",
-                desc: "Music / 3DCG"
-            },
-            {
-                title: "SoundCloud",
-                url: "https://soundcloud.com",
-                desc: "Music works"
-            }
-        ]
-    },
-
-    {
-        category: "Tools",
-        links: [
-            {
-                title: "Gmail",
-                url: "https://mail.google.com",
-                desc: "Mail"
-            },
-            {
-                title: "Notion",
-                url: "https://notion.so",
-                desc: "Notes"
+                title: "ito",
+                url: "https://rirtir.com/my_ito/",
+                desc: "スマホ一台で遊べる"
             }
         ]
     }
