@@ -6,6 +6,16 @@ const data = [
                 title: "ito",
                 url: "https://rirtir.com/my_ito/",
                 desc: "スマホ一台で遊べる"
+            },
+            {
+                title: "ito-online",
+                url: "https://ito-online.onrender.com/",
+                desc: "それぞれのスマホで遊べる"
+            },
+            {
+                title: "ぽっちゃりタイガー",
+                url: "https://pochari-tiger.onrender.com/",
+                desc: "制作中（ベータ版）"
             }
         ]
     }
