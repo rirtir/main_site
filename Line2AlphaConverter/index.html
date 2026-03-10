@@ -146,6 +146,11 @@ or Click to Select
 白背景
 </label>
 
+<label>
+<input type="radio" name="bg" value="alpha">
+透過背景
+</label>
+
 <br><br>
 
 線の色 <input type="color" id="lineColor" value="#000000">
@@ -308,10 +313,18 @@ for(let i=0;i<w*h;i++){
 const r=src[i*4]
 const g=src[i*4+1]
 const b=src[i*4+2]
+const a=src[i*4+3]
 
 const L=0.299*r+0.587*g+0.114*b
 
-let A0=(bg==="black")?L:255-L
+let A0;
+if (bg === "black") {
+  A0 = L;
+} else if (bg === "white") {
+  A0 = 255 - L;
+} else {
+  A0 = a; // デフォルト
+}
 
 let x=A0/255
 
