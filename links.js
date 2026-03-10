@@ -4,12 +4,12 @@ const data = [
         links: [
             {
                 title: "ito",
-                url: "https://rirtir.com/my_ito/",
+                url: "https://rirtir.com/ito/",
                 desc: "スマホ一台で遊べる"
             },
             {
                 title: "ボブジテン",
-                url: "https://rirtir.com/my_bob/",
+                url: "https://rirtir.com/bob/",
                 desc: "スマホ一台で遊べる"
             },
             {
@@ -21,6 +21,16 @@ const data = [
                 title: "ぽっちゃりタイガー",
                 url: "https://pochari-tiger.onrender.com/",
                 desc: "制作中（ベータ版）"
+            }
+        ]
+    },
+    {
+        category: "ImageProcessing",
+        links: [
+            {
+                title: "輝度値→アルファ変換",
+                url: "https://rirtir.com/Line2AlphaConverter/",
+                desc: "グレースケール画像を透過画像にする"
             }
         ]
     }
