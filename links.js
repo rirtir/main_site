@@ -21,6 +21,11 @@ const data = [
                 title: "ぽっちゃりタイガー",
                 url: "https://pochari-tiger.onrender.com/",
                 desc: "制作中（ベータ版）"
+            },
+            {
+                title: "インクリメンタルゲーム",
+                url: "https://rirtir.com/incremental/",
+                desc: "制作中（デモ版）"
             }
         ]
     },

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap Incremental Prototype</title>
+
+<style>
+body{
+font-family:sans-serif;
+margin:0;
+background:#111;
+color:white;
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+#score{
+font-size:32px;
+text-align:center;
+padding:20px;
+}
+
+#log{
+flex:1;
+overflow:auto;
+padding:10px;
+font-size:12px;
+opacity:0.7;
+}
+
+#bottom{
+position:sticky;
+bottom:0;
+background:#222;
+padding:10px;
+}
+
+#tap{
+width:100%;
+font-size:24px;
+padding:20px;
+margin-bottom:10px;
+}
+
+.storeItem{
+background:#333;
+margin:5px 0;
+padding:10px;
+display:flex;
+justify-content:space-between;
+}
+
+button{
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="score">0</div>
+
+<div id="log"></div>
+
+<div id="bottom">
+
+<button id="tap">TAP</button>
+
+<div id="store">
+
+</div>
+
+</div>
+
+<script>
+
+let save = JSON.parse(localStorage.getItem("tapGameSave")) || {
+score:0,
+tapPower:1,
+autoPower:0,
+autoLevel:0,
+tapLevel:0
+}
+
+function saveGame(){
+localStorage.setItem("tapGameSave",JSON.stringify(save))
+}
+
+function log(text){
+let el=document.getElementById("log")
+el.innerHTML=text+"<br>"+el.innerHTML
+}
+
+function updateUI(){
+
+document.getElementById("score").innerText =
+"Score : "+Math.floor(save.score)
+
+document.getElementById("store").innerHTML=""
+
+createStoreItem(
+"Tap Upgrade",
+"Tap +1",
+10*(save.tapLevel+1),
+()=>{
+save.tapPower+=1
+save.tapLevel++
+log("Tap power increased")
+}
+)
+
+createStoreItem(
+"Auto Generator",
+"+1 / sec",
+25*(save.autoLevel+1),
+()=>{
+save.autoPower+=1
+save.autoLevel++
+log("Auto generator added")
+}
+)
+
+}
+
+function createStoreItem(name,desc,cost,buy){
+
+let store=document.getElementById("store")
+
+let div=document.createElement("div")
+div.className="storeItem"
+
+let text=document.createElement("div")
+text.innerHTML=name+"<br>"+desc+"<br>Cost:"+cost
+
+let btn=document.createElement("button")
+btn.innerText="BUY"
+
+btn.onclick=()=>{
+if(save.score>=cost){
+
+save.score-=cost
+buy()
+
+saveGame()
+updateUI()
+
+}
+}
+
+div.appendChild(text)
+div.appendChild(btn)
+
+store.appendChild(div)
+
+}
+
+document.getElementById("tap").onclick=()=>{
+save.score+=save.tapPower
+updateUI()
+}
+
+setInterval(()=>{
+
+save.score+=save.autoPower
+
+updateUI()
+
+},1000)
+
+setInterval(saveGame,3000)
+
+updateUI()
+
+</script>
+
+</body>
+</html>
