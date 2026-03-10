@@ -77,6 +77,10 @@ color:white;
 border-radius:8px;
 }
 
+#tap:active{
+background:#777;
+}
+
 /* ストア */
 
 .storeItem{
@@ -91,8 +95,10 @@ align-items:center;
 }
 
 .storeItem button{
-font-size:14px;
-padding:6px 12px;
+font-size:18px;
+padding:12px 20px;
+min-height:44px;
+
 }
 
 </style>
@@ -106,7 +112,7 @@ padding:6px 12px;
 
 <div id="bottom">
 
-<button id="tap">TAP</button>
+<button id="tap">タップ</button>
 
 <div id="store"></div>
 
@@ -168,7 +174,7 @@ el.innerHTML = text+"<br>"+el.innerHTML
 function updateUI(){
 
 document.getElementById("score").innerText =
-"Score : "+Math.floor(save.score)
+"スコア : "+Math.floor(save.score)
 
 let store=document.getElementById("store")
 
@@ -177,8 +183,8 @@ store.innerHTML=""
 /* Tap Upgrade */
 
 createStoreItem(
-"Tap Upgrade",
-"Tap +1",
+"タップアップグレード",
+"タップ +1",
 10*(save.tapLevel+1),
 ()=>{
 
@@ -193,8 +199,8 @@ log("Tap power increased")
 /* Auto Generator */
 
 createStoreItem(
-"Auto Generator",
-"+1 / sec",
+"タップ自動化",
+"+1 / 秒",
 25*(save.autoLevel+1),
 ()=>{
 
@@ -219,11 +225,14 @@ div.className="storeItem"
 
 let text=document.createElement("div")
 
+let color = save.score >= cost ? "white" : "red"
+
 text.innerHTML =
-name+"<br>"+desc+"<br>Cost : "+cost
+name+"<br>"+desc+
+"<br><span style='color:"+color+"'>コスト : "+cost+"</span>"
 
 let btn=document.createElement("button")
-btn.innerText="BUY"
+btn.innerText="買う"
 
 btn.onclick=()=>{
 
